@@ -1,0 +1,22 @@
+name: release
+# Push a tag equal to manifest.json "version" (e.g. 0.1.0, no "v"): builds and attaches
+# main.js + manifest.json to a GitHub release, which is what Obsidian installs from.
+on:
+  push:
+    tags: ['*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm ci
+      - run: npm test
+      - name: Check tag matches manifest
+        run: test "$(node -p "require('./manifest.json').version")" = "${GITHUB_REF_NAME}"
+      - name: Release
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh release create "$GITHUB_REF_NAME" main.js manifest.json --title "$GITHUB_REF_NAME" --notes "Language Typography $GITHUB_REF_NAME"
