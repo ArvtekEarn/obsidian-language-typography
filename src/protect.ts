@@ -173,7 +173,7 @@ function scanInline(line: string, base: number, isLast: boolean): { ranges: Rang
       if (isLast) { push(i + 1, n, true); return { ranges, multi: null }; }
       i++; continue;
     }
-    const atWordStart = i === 0 || /[\s(\[<"'«“„‘‚]/.test(prev);
+    const atWordStart = i === 0 || /[\s([<"'«“„‘‚]/.test(prev);
     if (atWordStart && /[a-z]/i.test(c)) {
       const m = URL_START.exec(line.slice(i, i + 40));
       if (m) {

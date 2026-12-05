@@ -176,12 +176,11 @@ export default class LanguageTypography extends Plugin {
 
   // --- language picker and status bar ------------------------------------------------------
   pickLanguage(file: TFile) {
-    new LanguageModal(this.app, async code => {
-      await this.app.fileManager.processFrontMatter(file, fm => {
+    new LanguageModal(this.app, code => {
+      void this.app.fileManager.processFrontMatter(file, (fm: Record<string, unknown>) => {
         if (code === null) { delete fm.lang; return; }
         fm.lang = code;
-      });
-      this.refreshStatus();
+      }).then(() => this.refreshStatus());
     }).open();
   }
 

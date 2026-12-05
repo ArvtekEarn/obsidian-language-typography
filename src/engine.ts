@@ -61,7 +61,7 @@ export function onType(before: string, ch: string, after: string, lang: Lang, o:
   // --- reverts: what looked like prose turned out to be syntax ------------------------------
   if (fr) {
     // "https :" + "/" → "https:/"
-    if (ch === '/' && /(^|[\s(<\[])[a-z][a-z0-9+.-]*[\u00A0\u202F]:$/i.test(before)) return { del: 2, insert: ':/' };
+    if (ch === '/' && /(^|[\s(<[])[a-z][a-z0-9+.-]*[\u00A0\u202F]:$/i.test(before)) return { del: 2, insert: ':/' };
     // dataview "key :" + ":" → "key::"
     if (ch === ':' && /[\u00A0\u202F]:$/.test(before)) return { del: 2, insert: '::' };
     // "voir !" + "[" → "voir ![" (embed)
